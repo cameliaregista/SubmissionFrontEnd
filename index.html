@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Noto — ruang sederhana untuk menyimpan ide dan catatanmu." />
+    <meta name="theme-color" content="#fbfaf7" />
+    <title>Noto — Your Personal Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <app-header app-name="Noto" tagline="A little space for your thoughts"></app-header>
+    <main class="page-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1>Capture your <span>thoughts.</span></h1>
+          <p class="intro-copy">Simpan ide, rencana, dan hal-hal kecil yang berarti.</p>
+        </div>
+        <div class="note-counter" aria-live="polite">
+          <span id="note-count">0</span>
+          <small id="counter-label">active notes</small>
+        </div>
+      </section>
+      <section class="composer-section" aria-labelledby="form-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">START WRITING</p><h2 id="form-heading">Create a new note</h2></div>
+          <span class="heading-mark" aria-hidden="true">✳</span>
+        </div>
+        <note-form></note-form>
+      </section>
+      <section class="notes-section" aria-labelledby="notes-heading">
+        <div class="section-heading notes-heading">
+          <div><p class="eyebrow">YOUR COLLECTION</p><h2 id="notes-heading">All notes <span class="heading-count" id="heading-count">(0)</span></h2></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search notes..." aria-label="Cari catatan" /></label>
+        </div>
+        <div class="collection-toolbar" role="group" aria-label="Filter catatan">
+          <button class="filter-button is-active" type="button" data-view="active" aria-pressed="true">Active notes</button>
+          <button class="filter-button" type="button" data-view="archived" aria-pressed="false">Archived</button>
+        </div>
+        <loading-indicator></loading-indicator>
+        <p id="empty-message" class="empty-message" hidden>Belum ada catatan yang cocok. Coba kata kunci lain.</p>
+        <div id="notes-list" class="notes-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+    <footer class="site-footer">Made with care · Noto Notes</footer>
+  </body>
+</html>
